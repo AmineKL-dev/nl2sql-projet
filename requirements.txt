@@ -1,0 +1,19 @@
+# IA & Orchestration
+langchain-groq
+langgraph
+langchain-core
+
+# Cloud Data Warehouse
+google-cloud-bigquery
+db-dtypes
+
+# Backend API
+fastapi
+uvicorn
+
+# Frontend UI
+streamlit
+
+# Utilitaires & Envirionnement
+python-dotenv
+pandas

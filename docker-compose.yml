@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  # Service 1 : Backend API (FastAPI + LangGraph)
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: analytics_api
+    command: uvicorn app.api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # Service 2 : Frontend UI (Streamlit)
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: analytics_ui
+    command: streamlit run ui/app_streamlit.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://api:8000/api/v1/query
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - .:/app
+
+networks:
+  default:
+    name: analytics_network

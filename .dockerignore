@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.git
+.gitignore
+.env
+analytics_project/target/
+analytics_project/dbt_packages/
+google-cloud-sdk

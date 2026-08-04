@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    database: autonomous-analytics-503520 # Ton Project ID
+    schema: raw_data                       # Ton Dataset brut
+    tables:
+      - name: raw_climate_data
+      - name: raw_crop_data
+      - name: raw_population_data
+      - name: raw_macro_data
